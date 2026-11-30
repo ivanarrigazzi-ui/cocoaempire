@@ -615,7 +615,7 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
 .ds-row dt{font-weight:600;color:#171918}
 .ds-row dd{color:#5A625E}
 /* 30-nov noche: foto con movimiento, separador doble con isotipo torcido, etiqueta en Where we stand */
-.ds-kb{overflow:hidden;border-radius:4px}.ds-kb img{border-radius:0;transform-origin:62% 45%;animation:dsKb 22s ease-in-out infinite alternate;will-change:transform}
+.ds-kb{overflow:hidden;border-radius:4px}.ds-kb video{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 60%;background:#E6ECE8}
 @keyframes dsKb{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.14) translate(-2.5%,-1.5%)}}
 .ds-kb figcaption{padding-top:0}
 .ds-sheet.ds-ws{border-top:0;padding-top:24px}
@@ -624,7 +624,7 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
 .ds-tag{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 14px 7px 11px;border-radius:999px;background:#E6F2EC;color:#0E4938;font-size:13.5px;font-weight:600}
 .ds-tag b{width:8px;height:8px;border-radius:50%;background:#16764F;box-shadow:0 0 0 0 rgba(22,118,79,.5);animation:dsTag 2s ease-out infinite}
 @keyframes dsTag{0%{box-shadow:0 0 0 0 rgba(22,118,79,.45)}100%{box-shadow:0 0 0 9px rgba(22,118,79,0)}}
-@media(prefers-reduced-motion:reduce){.ds-kb img,.ds-tag b{animation:none}}
+@media(prefers-reduced-motion:reduce){.ds-tag b{animation:none}}
 @media(max-width:640px){.ds-div{margin-bottom:44px}}
 .ds-ph{margin-top:64px}
 .ds-ph img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:4px}
@@ -690,7 +690,7 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 @media(max-width:1000px){.ds-grid{grid-template-columns:1fr;gap:26px}.ds-chan{grid-template-columns:1fr;gap:16px}.ds-chan h3{margin-bottom:2px}.ds-step{border-left:2px solid #D3DAD6;padding:2px 0 2px 16px}.ds-line{grid-template-columns:1fr 1fr;row-gap:8px}}
-@media(max-width:640px){.wrap{padding:0 16px}.ds-hero{padding:112px 0 48px}.ds-hero p{font-size:16px}.ds-film{margin-top:30px;margin-left:-16px;margin-right:-16px;border-radius:0}.ds-cap{font-size:12.5px}.ds-sheet,.ds-cta{padding:64px 0}.ds-lead{font-size:17.5px}.ds-txt p{font-size:16px}.ds-row{grid-template-columns:1fr;gap:4px;padding:14px 0}.ds-fr{grid-template-columns:1fr;gap:4px;padding:16px 0}.ds-ph{margin-top:40px}.ds-ph img{aspect-ratio:4/3}.ds-line{grid-template-columns:1fr}.ds-trio{grid-template-columns:1fr;gap:14px;margin-top:40px}.ds-four{grid-template-columns:1fr}.ds-btn{width:100%;justify-content:center}}
+@media(max-width:640px){.wrap{padding:0 16px}.ds-hero{padding:112px 0 48px}.ds-hero p{font-size:16px}.ds-film{margin-top:30px;margin-left:-16px;margin-right:-16px;border-radius:0}.ds-cap{font-size:12.5px}.ds-sheet,.ds-cta{padding:64px 0}.ds-lead{font-size:17.5px}.ds-txt p{font-size:16px}.ds-row{grid-template-columns:1fr;gap:4px;padding:14px 0}.ds-fr{grid-template-columns:1fr;gap:4px;padding:16px 0}.ds-ph{margin-top:40px}.ds-ph img,.ds-kb video{aspect-ratio:4/3}.ds-line{grid-template-columns:1fr}.ds-trio{grid-template-columns:1fr;gap:14px;margin-top:40px}.ds-four{grid-template-columns:1fr}.ds-btn{width:100%;justify-content:center}}
 .trc{margin-top:56px}
 .trc-head span,.trc-row span{display:block;font-size:15px;color:#5A625E}
 .trc-head b{display:block;font-size:clamp(64px,10vw,128px);font-weight:800;letter-spacing:-.05em;line-height:.95;color:#0E4938;margin-top:8px;font-variant-numeric:tabular-nums}
@@ -1023,7 +1023,7 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
     <p class="trc-note">SGS supervised the weighing and tally at loading of our first five export shipments, and the farms in our direct associations are geolocated for EUDR.</p>
     <div class="shp-band"><button class="shp-fan" type="button" id="shpFan" aria-label="See every shipment"><span class="shp-pp" style="--r:-7.5deg"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><em>Invoice</em></span><span class="shp-pp" style="--r:-4.5deg"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><em>Packing list</em></span><span class="shp-pp" style="--r:-1.5deg"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><em>Bill of lading</em></span><span class="shp-pp" style="--r:1.5deg"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><em>Phyto</em></span><span class="shp-pp" style="--r:4.5deg"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><em>Origin</em></span><span class="shp-pp" style="--r:7.5deg"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><em>Organic</em></span></button><div class="shp-tx"><h3>Every shipment, every document.</h3><p>Invoice, packing list, bill of lading, phyto, origin and organic certificate for each of our exports.</p><button class="shp-btn" id="shpBtn" type="button">See every shipment →</button></div></div>
   </div>
-  <figure class="ds-ph ds-kb rv"><img src="assets/ce-fresh.jpg" alt="Two women farmers gathering cocoa pods in Bundibugyo" loading="lazy" /><figcaption>Farmers in Bundibugyo, where our cocoa begins.</figcaption></figure>
+  <figure class="ds-ph ds-kb rv"><video src="assets/video/farmers-loop.mp4" poster="assets/video/farmers-loop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Women farmers opening cocoa pods in Bundibugyo"></video><figcaption>Farmers in Bundibugyo, where our cocoa begins.</figcaption></figure>
 </div></section>
 
 <section class="ds-sheet ds-ws"><div class="wrap ds-wide">
@@ -1382,5 +1382,6 @@ bs.forEach(function(b){io.observe(b)})})();
  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
 })();
 </script>
+<script>(function(){var v=document.querySelector(".ds-kb video");if(!v)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();return}var o=new IntersectionObserver(function(e){e.forEach(function(x){x.isIntersecting?v.play().catch(function(){}):v.pause()})});o.observe(v)})();</script>
 </body>
 </html>
