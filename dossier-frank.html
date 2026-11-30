@@ -614,6 +614,18 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
 .ds-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:17px 0;border-bottom:1px solid #D3DAD6;font-size:15.5px;line-height:1.55}
 .ds-row dt{font-weight:600;color:#171918}
 .ds-row dd{color:#5A625E}
+/* 30-nov noche: foto con movimiento, separador doble con isotipo torcido, etiqueta en Where we stand */
+.ds-kb{overflow:hidden;border-radius:4px}.ds-kb img{border-radius:0;transform-origin:62% 45%;animation:dsKb 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes dsKb{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.14) translate(-2.5%,-1.5%)}}
+.ds-kb figcaption{padding-top:0}
+.ds-sheet.ds-ws{border-top:0;padding-top:24px}
+.ds-div{display:flex;align-items:center;gap:22px;margin:0 0 72px}.ds-div i{flex:1;height:0;border-top:1px solid #D3DAD6}
+.ds-div img{width:30px;height:auto;transform:rotate(-12deg);flex:none}
+.ds-tag{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 14px 7px 11px;border-radius:999px;background:#E6F2EC;color:#0E4938;font-size:13.5px;font-weight:600}
+.ds-tag b{width:8px;height:8px;border-radius:50%;background:#16764F;box-shadow:0 0 0 0 rgba(22,118,79,.5);animation:dsTag 2s ease-out infinite}
+@keyframes dsTag{0%{box-shadow:0 0 0 0 rgba(22,118,79,.45)}100%{box-shadow:0 0 0 9px rgba(22,118,79,0)}}
+@media(prefers-reduced-motion:reduce){.ds-kb img,.ds-tag b{animation:none}}
+@media(max-width:640px){.ds-div{margin-bottom:44px}}
 .ds-ph{margin-top:64px}
 .ds-ph img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:4px}
 .ds-ph figcaption{font-size:13px;color:#5A625E;margin-top:12px}
@@ -825,6 +837,14 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
 .tf-lg{display:flex;gap:16px;align-items:flex-end}.tf-lg img{height:64px;width:auto;opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .tf4 .c.go .tf-lg img{opacity:1;transform:none}.tf4 .c.go .tf-lg img+img{transition-delay:.25s}
 .tf-dots{display:grid;grid-template-columns:repeat(12,8px);gap:5px}.tf-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.12);transition:background .25s}.tf-dots i.d{background:#fff}.tf-dots i.f{background:rgba(255,255,255,.45)}
+/* Farmers: cada punto blanco se convierte, uno a uno, en un agricultor verde que salta de alegría (30-nov noche) */
+.tf-dots{grid-template-columns:repeat(12,10px);gap:4px 5px;grid-auto-rows:12px;align-items:end}.tf-dots i{position:relative;justify-self:center;align-self:center}
+.tf-dots i svg{position:absolute;left:50%;bottom:-3px;width:11px;height:14px;margin-left:-5.5px;fill:#4ADE80;opacity:0;transform:scale(0);transform-origin:50% 100%;overflow:visible}
+.tf-dots i.fm{background:transparent!important;animation:none!important}
+.tf-dots i.fm svg{animation:fmPop .5s cubic-bezier(.3,1.6,.5,1) forwards,fmJoy 2.4s ease-in-out var(--j,0s) infinite}
+@keyframes fmPop{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:translateY(-5px) scale(1.15)}100%{opacity:1;transform:none}}
+@keyframes fmJoy{0%,62%,100%{transform:none}70%{transform:translateY(-4px) scale(1.06)}78%{transform:none}84%{transform:translateY(-2px)}90%{transform:none}}
+@media(prefers-reduced-motion:reduce){.tf-dots i.fm svg{animation:none;opacity:1;transform:none}}
 .tf-dots.live i{animation:tfWave 2.8s ease-in-out infinite}@keyframes tfWave{0%,100%{transform:scale(1)}50%{transform:scale(.5)}}
 .tf-route{width:100%;max-width:220px;height:96px;overflow:visible}.tf-route path{stroke:rgba(255,255,255,.7);stroke-width:1.5;fill:none;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.6s ease}.tf4 .c.go .tf-route path{stroke-dashoffset:0}
 .tf-route .pin{fill:#fff;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.tf4 .c.go .tf-route .pin{transform:scale(1)}
@@ -1003,12 +1023,13 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
     <p class="trc-note">SGS supervised the weighing and tally at loading of our first five export shipments, and the farms in our direct associations are geolocated for EUDR.</p>
     <div class="shp-band"><button class="shp-fan" type="button" id="shpFan" aria-label="See every shipment"><span class="shp-pp" style="--r:-7.5deg"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><em>Invoice</em></span><span class="shp-pp" style="--r:-4.5deg"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><em>Packing list</em></span><span class="shp-pp" style="--r:-1.5deg"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><em>Bill of lading</em></span><span class="shp-pp" style="--r:1.5deg"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><em>Phyto</em></span><span class="shp-pp" style="--r:4.5deg"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><em>Origin</em></span><span class="shp-pp" style="--r:7.5deg"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><em>Organic</em></span></button><div class="shp-tx"><h3>Every shipment, every document.</h3><p>Invoice, packing list, bill of lading, phyto, origin and organic certificate for each of our exports.</p><button class="shp-btn" id="shpBtn" type="button">See every shipment →</button></div></div>
   </div>
-  <figure class="ds-ph rv"><img src="assets/ce-fresh.jpg" alt="Two women farmers gathering cocoa pods in Bundibugyo" loading="lazy" /><figcaption>Farmers in Bundibugyo, where our cocoa begins.</figcaption></figure>
+  <figure class="ds-ph ds-kb rv"><img src="assets/ce-fresh.jpg" alt="Two women farmers gathering cocoa pods in Bundibugyo" loading="lazy" /><figcaption>Farmers in Bundibugyo, where our cocoa begins.</figcaption></figure>
 </div></section>
 
-<section class="ds-sheet"><div class="wrap ds-wide">
+<section class="ds-sheet ds-ws"><div class="wrap ds-wide">
+  <div class="ds-div" aria-hidden="true"><i></i><img src="assets/ws/isotipo-green.png" alt="" /><i></i></div>
   <div class="ds-grid rv">
-    <h2>Where we stand</h2>
+    <div><h2>Where we stand</h2><span class="ds-tag"><b></b>Our financing lines · 30 November 2026</span></div>
     <div class="ds-txt">
       <p class="ds-lead">Our Kampala line is financed and running today. Two lines in final documentation will double our exports.</p>
     </div>
@@ -1025,7 +1046,6 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
     </div>
     
   </div>
-  <figure class="ds-ph rv"><img src="assets/infra-weighing.jpg" alt="Bagged cocoa and a scale in our warehouse" loading="lazy" /><figcaption>Bagged cocoa in our warehouse.</figcaption></figure>
 </div></section>
 
 <section class="ds-cta"><div class="wrap rv ds-cta-g">
@@ -1212,6 +1232,10 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
  function col(k){var c=cs[k];c.classList.add('go');var n=c.querySelector('[data-to]');if(n&&!red)count(n);
   if(k==0)[].forEach.call(dots.children,function(d,i){setTimeout(function(){d.className=i<29?'d':'f'},red?0:i*22)});
   if(k==0&&!red)setTimeout(function(){[].forEach.call(dots.children,function(d,i){d.style.animationDelay=((i%12)*.12+Math.floor(i/12)*.1)+'s'});dots.classList.add('live')},1500);
+  /* luego, uno a uno, los puntos blancos se convierten en agricultores verdes que saltan con los brazos arriba */
+  if(k==0){var FM='<svg viewBox="0 0 22 28" aria-hidden="true"><circle cx="11" cy="6" r="4.6"/><path d="M6.4 13.2c1.3-1.4 2.8-2 4.6-2s3.3.6 4.6 2l.6 7.2c.1 1.3-.8 2.3-2 2.3H7.8c-1.2 0-2.1-1-2-2.3z"/><path d="M6.2 14.4 1.6 6.8M15.8 14.4l4.6-7.6" stroke="#4ADE80" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="7.4" y="21.5" width="2.8" height="6.5" rx="1.3"/><rect x="11.8" y="21.5" width="2.8" height="6.5" rx="1.3"/></svg>';
+   var ds=[].filter.call(dots.children,function(x,i){return i<29});
+   ds.forEach(function(x,i){x.innerHTML=FM;x.style.setProperty('--j',(.6+(i%7)*.33).toFixed(2)+'s');setTimeout(function(){x.classList.add('fm')},red?0:2300+i*130)});}
   if(k==3)setTimeout(function(){c.classList.add('beat')},red?0:1900);
   if(k==4)[].forEach.call(ppl.querySelectorAll('svg'),function(p,i){if(i<3)setTimeout(function(){p.classList.add('w')},red?0:300+i*380)});}
  function go(){for(var k=0;k<cs.length;k++)(function(k){setTimeout(function(){col(k)},red?0:k*550)})(k)}
