@@ -704,7 +704,7 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
 .trc-pl.win .burst{animation:trcBurst 1.2s ease-out .05s}
 @keyframes trcBurst{0%{transform:translate(-50%,-50%) scale(1);opacity:.6}100%{transform:translate(-50%,-50%) scale(26);opacity:0}}
 .trc-ok{display:block;font-style:normal;font-size:15px;font-weight:600;color:#16764F;margin-top:8px;opacity:0;transform:translateY(8px);transition:opacity .6s .5s,transform .6s .5s}.trc-pl.win .trc-ok{opacity:1;transform:none}
-.trc-chart .be{stroke:#B3261E;stroke-width:2;stroke-dasharray:4 5;stroke-linecap:round}.trc-chart .bet{fill:#B3261E;font-size:13px;font-weight:700}.trc-chart .bet tspan.s{font-weight:400;font-size:13px;fill:#B3261E}.trc-chart .pln{fill:none;stroke:#A9B2AD;stroke-width:2.5;stroke-dasharray:5 6;stroke-linecap:round}.trc-chart .pla{fill:#A9B2AD;opacity:.16}.trc-chart .band2{fill:#A9B2AD;opacity:.08}
+.trc-chart .be{stroke:#B3261E;stroke-width:2;stroke-dasharray:4 5;stroke-linecap:round}.trc-chart .bet{fill:#B3261E;font-size:13px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.trc-chart .bet tspan.s{font-weight:400;font-size:13px;fill:#B3261E}.trc-chart .pln{fill:none;stroke:#A9B2AD;stroke-width:2.5;stroke-dasharray:5 6;stroke-linecap:round}.trc-chart .pla{fill:#A9B2AD;opacity:.16}.trc-chart .band2{fill:#A9B2AD;opacity:.08}
 .trc-chart .lab.g{fill:#7D8681}.trc-chart .lab.g tspan.s{fill:#9AA39E}
 .trc-chart .ax{stroke:#DCE2DE;stroke-width:1}.trc-chart .ax0{stroke:#D3DAD6}.trc-chart .tx{fill:#5A625E;font-size:13px;font-family:inherit}
 .trc-chart .ln{fill:none;stroke:#0E4938;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
@@ -714,6 +714,15 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
 @keyframes trcHalo{0%{transform:scale(.6);opacity:.35}100%{transform:scale(1.8);opacity:0}}
 .trc-chart .tag{fill:#16764F;font-size:12.5px;font-weight:700;font-family:inherit;opacity:0;transition:opacity .25s}.trc-chart .tag.on{opacity:1}.trc-chart .tag.fade{opacity:0;transition:opacity 1s}
 .trc-chart .lab{fill:#171918;font-size:13.5px;font-weight:700;font-family:inherit}.trc-chart .ico{opacity:0;transition:opacity .4s}.trc-chart .ico.on{opacity:1}.trc-chart .ico circle{fill:#fff;stroke:#0E4938;stroke-width:1.2}.trc-chart .ico path{fill:none;stroke:#0E4938;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.trc-chart .bico circle{fill:#fff;stroke:#B3261E;stroke-width:1.2}.trc-chart .bico path{fill:none;stroke:#B3261E;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.trc-chart .lab tspan.s{fill:#5A625E;font-weight:400}
+.trc-chart .bar{fill:#0E4938}.trc-chart .bar.a{fill:#0E4938;opacity:.9}.trc-chart .bar.p{fill:#16764F;opacity:.55}.trc-chart .bar.f{fill:#C9D0CC}
+.trc-chart .bn{font-size:12.5px;font-weight:700;fill:#fff;font-family:inherit}.trc-chart .bn.f{fill:#5A625E}.trc-chart .bn.m{font-size:9.5px;font-weight:700;fill:#5A625E}.trc-chart .bn.m.a{fill:#0E4938}
+.trc-chart .lg text{font-size:13px;fill:#171918;font-family:inherit}.trc-chart .lgc{fill:#C8A24A}
+.trc-chart .ln{stroke:#C8A24A!important;stroke-width:3.5!important}.trc-chart .dash,.trc-chart .pln{stroke:#C8A24A!important;opacity:.85}
+.trc-chart .head{fill:#C8A24A}.trc-chart .halo{fill:#C8A24A}.trc-chart .pin{stroke:#C8A24A!important;stroke-width:2.5}
+.trc-chart .lab.gd{fill:#9A7A2E;font-size:15px;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.trc-chart .lab.gd tspan.s{fill:#5A625E;font-weight:400;font-size:12.5px}
+.trc-chart .lead.gd{stroke:#C8A24A;stroke-dasharray:none;stroke-width:1.2}
+.trc-chart .tx.y{fill:#9A7A2E}
+@media (max-width:599px){.trc-chart .lab.gd{font-size:13px}.trc-chart .lg text{font-size:11px}}
 .trc-chart .lead{stroke:#8A928D;stroke-width:1;stroke-dasharray:2 3;opacity:0;transition:opacity .4s}.trc-chart .lead.on{opacity:1}
 .trc-chart .pin{fill:#fff;stroke:#0E4938;stroke-width:2;opacity:0;transition:opacity .3s}.trc-chart .pin.on{opacity:1}
 .trc-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #D3DAD6;margin-top:36px}.trc-row>div{padding:22px 24px 4px;text-align:center;display:flex;flex-direction:column;align-items:center}.trc-row>div+div{border-left:1px solid #D3DAD6;padding-left:24px}
@@ -1246,7 +1255,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 <script>
 /* Traction (30-nov, idea 1 + plan): curva suave del acumulado facturado (libro mayor a 30-nov, journal.json, 4100/4200; locales al cambio del libro).
    Diciembre: C10 + C11 bajo contrato, en preparación (FIN = 3.628.600 + 292.243 + 302.841).
-   Ene-jun 2027 en gris = plan de Iván (30-nov; 2-dic +100 MT/mes ene-jun contrato nuevo; Bohnkaf: ene 100 FT (50 del 22664 + 50 extra por firmar), feb 50 y mar 50 orgánico del 22664): ene 100 MT Bohnkaf + 200 MT ICAM, feb 200 MT ICAM, mar 200 MT ICAM.
+   Ene-jun 2027 en gris = plan de Iván (30-nov; 2-dic +100 MT/mes ene-jun contrato nuevo; Bohnkaf: ene 100 FT (50 del 22664 + 50 extra por firmar), feb 100 orgánico del 22664 (2-dic tarde: Iván pasa los 100 a febrero)): ene 100 MT Bohnkaf + 200 MT ICAM, feb 200 MT ICAM, mar 200 MT ICAM.
    Precios supuestos: ICAM 5.950,84 USD/MT (media C10 5.844,85 y C11 6.056,82); Bohnkaf 6.407,38 USD/MT (factura 0150). Se repite al volver a entrar. */
 (function(){var box=document.getElementById('trc');if(!box)return;var host=document.getElementById('trcChart'),num=document.getElementById('trcN'),pln=document.getElementById('trcPl'),plw=document.getElementById('trcPlW'),mainEl=document.getElementById('trcMain');
 var INV=[['2026-07-16',323977],['2026-09-01',69592],['2026-09-03',328578],['2026-09-17',343343],['2026-09-18',320689],['2026-09-30',329679],['2026-10-02',332300],['2026-10-29',326155],['2026-10-29',326155],['2026-11-04',317799],['2026-11-12',317799],['2026-11-20',292535]];
@@ -1254,7 +1263,7 @@ function d(s){return +new Date(s+'T12:00:00')}
 var ICAM=5950.84,BK=6407.38,FIN=4223684;
 /* 2-dic: Iván suma un contrato NUEVO de 600 MT, 100 MT al mes de enero a junio 2027 (distinto de P20264104), al precio medio ICAM. */
 var CP=100*ICAM;
-var PLAN=[['2026-12-31',FIN,'',''],['2027-01-31',FIN+100*BK+200*ICAM+CP,'+'+fmt(100*BK+300*ICAM).replace('USD ',''),'400 MT'],['2027-02-28',FIN+150*BK+400*ICAM+2*CP,'+'+fmt(50*BK+300*ICAM).replace('USD ',''),'350 MT'],['2027-03-31',FIN+200*BK+600*ICAM+3*CP,'+'+fmt(50*BK+300*ICAM).replace('USD ',''),'350 MT'],['2027-04-30',FIN+200*BK+600*ICAM+4*CP,'+'+fmt(CP).replace('USD ',''),'100 MT'],['2027-05-31',FIN+200*BK+600*ICAM+5*CP,'+'+fmt(CP).replace('USD ',''),'100 MT'],['2027-06-30',FIN+200*BK+600*ICAM+6*CP,'+'+fmt(CP).replace('USD ',''),'100 MT']];
+var PLAN=[['2026-12-31',FIN,'',''],['2027-01-31',FIN+100*BK+200*ICAM+CP,'+'+fmt(100*BK+300*ICAM).replace('USD ',''),'400 MT'],['2027-02-28',FIN+200*BK+400*ICAM+2*CP,'+'+fmt(100*BK+300*ICAM).replace('USD ',''),'400 MT'],['2027-03-31',FIN+200*BK+600*ICAM+3*CP,'+'+fmt(300*ICAM).replace('USD ',''),'300 MT'],['2027-04-30',FIN+200*BK+600*ICAM+4*CP,'+'+fmt(CP).replace('USD ',''),'100 MT'],['2027-05-31',FIN+200*BK+600*ICAM+5*CP,'+'+fmt(CP).replace('USD ',''),'100 MT'],['2027-06-30',FIN+200*BK+600*ICAM+6*CP,'+'+fmt(CP).replace('USD ',''),'100 MT']];
 var PL=PLAN[PLAN.length-1][1];var PTOT=PL-FIN;
 var T0=d('2026-06-01'),T1=d('2026-11-30'),T3=d('2026-12-31'),T4=d('2027-06-30'),TOP=13e6;
 var KX=[];for(var w=T0;w<T1;w+=15*864e5)KX.push(w);KX.push(T1);var KY=KX.map(function(t){var c=0;INV.forEach(function(r){if(d(r[0])<=t)c+=r[1]});return c});
@@ -1269,37 +1278,37 @@ var RED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matche
 function fmt(v){return v>=1e6?'USD '+(v/1e6).toFixed(2)+'M':'USD '+Math.round(v/1e3)+'k'}
 function path(ta,tb,x,y){var p='',X0=x(ta),X1=x(tb);for(var X=X0;X<=X1+0.1;X+=2){var tt=ta+(X-X0)/(X1-X0)*(tb-ta);p+=(p?'L':'M')+X.toFixed(1)+' '+y(F(tt)).toFixed(1)}return p}
 var ICO={coin:'M5 8c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 8v4c0 1.7 3.1 3 7 3s7-1.3 7-3V8M5 12v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4',seal:'M12 3a6 6 0 1 0 0 12a6 6 0 1 0 0-12zM9.5 9l1.8 1.8 3.2-3.3M9 14.2L7.5 21l4.5-2.5 4.5 2.5-1.5-6.8',rocket:'M12 3c3 2 4.5 5.5 4.5 9.5l-2 3h-5l-2-3C7.5 8.5 9 5 12 3zM12 8.4a1.6 1.6 0 1 0 0 3.2a1.6 1.6 0 1 0 0-3.2zM7.5 12.5L5 15.5l2.5.5M16.5 12.5l2.5 3-2.5.5M10.5 18.5L12 21l1.5-2.5',box:'M3 8l9-4 9 4v8l-9 4-9-4zM3 8l9 4 9-4M12 12v8',flag:'M6 21V4M6 4h11l-2.5 3.5L17 11H6'};
-function build(){var W=host.clientWidth,mob=W<600,H=mob?300:406,L=mob?30:44,R=mob?6:14,Tp=mob?34:62,B=30;
+function build(){var W=host.clientWidth,mob=W<600,H=mob?330:406,L=mob?30:44,R=mob?6:14,Tp=mob?60:62,B=mob?46:30;
  function x(t){return L+(t-T0)/(T4-T0)*(W-L-R)}function y(v){return Tp+(1-v/TOP)*(H-Tp-B)}
  var s='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="Cumulative sales since June 2026 and plan to June 2027">';
  s+='<defs><linearGradient id="trcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16764F" stop-opacity=".30"/><stop offset="1" stop-color="#16764F" stop-opacity="0"/></linearGradient><clipPath id="trcClip"><rect id="trcCR" x="0" y="0" width="0" height="'+H+'"/></clipPath></defs>';
- var ax=x(d('2026-08-01')),bx=x(d('2026-09-01'));s+='<rect class="band" x="'+ax+'" y="'+Tp+'" width="'+(bx-ax)+'" height="'+(H-Tp-B)+'"/>';
- s+='<rect class="band2" x="'+x(T3)+'" y="'+Tp+'" width="'+(x(T4)-x(T3))+'" height="'+(H-Tp-B)+'"/>';
- [3,6,9,12].forEach(function(k){s+='<line class="ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(k*1e6)+'" y2="'+y(k*1e6)+'"/><text class="tx" x="0" y="'+(y(k*1e6)+4)+'">'+k+'M</text>'});
+ /* 2-dic: barras = toneladas de cada mes (escala 400 MT = 10M del eje), curva dorada = cash acumulado */
+ var MT=[[6,53.754,'a'],[8,213.205,'a'],[9,150.15,'a'],[10,150.15,'a'],[11,100,'p'],[12,400,'f'],[13,400,'f'],[14,300,'f'],[15,100,'f'],[16,100,'f'],[17,100,'f']],bars='';
+ MT.forEach(function(r){var a=x(+new Date(2026,r[0],1,12)),b=Math.min(x(+new Date(2026,r[0]+1,1,12)),W-R),bw=(b-a)*.56,cx=(a+b)/2,t=y(r[1]*25000);
+  bars+='<rect class="bar '+r[2]+'" x="'+(cx-bw/2)+'" y="'+t+'" width="'+bw+'" height="'+(y(0)-t)+'" rx="2"/>'+'<text class="bn'+(mob?' m ':' ')+r[2]+'" x="'+cx+'" y="'+(mob?y(0)+14:y(0)-9)+'" text-anchor="middle">'+Math.round(r[1])+'</text>'});
+ s+='<g class="lg" transform="translate('+L+','+(mob?12:20)+')"><rect width="12" height="12" y="-10" rx="2" class="bar a"/><text x="18">'+(mob?'Tonnes':'Tonnes shipped')+'</text><rect x="'+(mob?78:140)+'" width="12" height="12" y="-10" rx="2" class="bar f"/><text x="'+(mob?96:158)+'">'+(mob?'Planned':'Tonnes planned')+'</text><rect x="'+(mob?162:300)+'" y="-6" width="20" height="4" rx="2" class="lgc"/><text x="'+(mob?188:326)+'">'+(mob?'Cash':'Cumulative cash (USD)')+'</text></g>';
+ [3,6,9,12].forEach(function(k){s+='<line class="ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(k*1e6)+'" y2="'+y(k*1e6)+'"/><text class="tx y" x="0" y="'+(y(k*1e6)+4)+'">'+k+'M</text>'});
  s+='<line class="ax ax0" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'"/>';
  var MS=['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'];MS.forEach(function(k,i){var a=new Date(2026,5+i,1,12),b=new Date(2026,6+i,1,12),xa=x(+a),xb=Math.min(x(+b),W-R);s+='<text class="tx" x="'+((xa+xb)/2)+'" y="'+(H-8)+'" text-anchor="middle">'+(mob?k.charAt(0):k+(i==7?" '27":''))+'</text>'});
- s+='<g clip-path="url(#trcClip)"><path d="'+path(T0,T1,x,y)+' L'+x(T1)+' '+y(0)+' L'+x(T0)+' '+y(0)+' Z" fill="url(#trcG)"/><path class="ln" d="'+path(T0,T1,x,y)+'"/>';
+ s+='<g clip-path="url(#trcClip)">'+bars+'<path class="ln" d="'+path(T0,T1,x,y)+'"/>';
  s+='<path class="dash" d="'+path(T1,T3,x,y)+'"/>';
  /* 2-dic: breakeven según management accounts a 30-nov (acumulado UGX: 30-sep −22,5 M; 31-oct +135,2 M, primer cierre positivo; 30-nov +16,6 M) */
- var bex=x(d('2026-10-31')),bey=y(F(d('2026-10-31'))),bly=bey-(mob?30:58);s+='<line class="be" x1="'+bex+'" x2="'+bex+'" y1="'+(bly+6)+'" y2="'+y(0)+'"/>'+(mob?'':'<g class="bico"><circle cx="'+bex+'" cy="'+(bly-5)+'" r="'+(mob?10:11)+'"/><g transform="translate('+(bex-7)+','+(bly-12)+') scale(.5833)"><path d="'+ICO.flag+'"/></g></g>')+'<text class="bet" x="'+(bex-(mob?5:17))+'" y="'+bly+'" text-anchor="end">Breakeven'+(mob?'':'<tspan class="s" x="'+(bex-17)+'" dy="16">October 2026</tspan>')+'</text>';
- s+='<path class="pla" d="'+path(T3,T4,x,y)+' L'+x(T4)+' '+y(0)+' L'+x(T3)+' '+y(0)+' Z"/><path class="pln" d="'+path(T3,T4,x,y)+'"/></g>';
- var LB=[{t:d('2026-07-16'),a:'First sale',b:mob?'':'local, to build cash',up:mob?26:44,ic:mob?'':'coin'},
-         {t:d('2026-08-16'),a:mob?'Certifying':'Getting certified',b:mob?'':'no exports in August',up:mob?112:118,ic:mob?'':'seal'},
-         {t:d('2026-09-03'),a:'September',b:mob?'':'exports start',up:mob?140:180,ic:mob?'':'rocket'},
-         {t:T3,a:'December',b:mob?'':'in preparation',up:mob?40:58,v:FIN,ic:mob?'':'box'}];
- PLAN.slice(1).forEach(function(r,k){LB.push({t:d(r[0]),a:(mob&&k>0&&k<5)?'':r[2],b:(mob&&k>0&&k<5)?'':r[3],up:mob?34:40,g:1,v:r[1]})});
- LB.forEach(function(o,i){var px=x(o.t),py=y(o.v!=null?o.v:F(o.t)),ly=py-o.up;
-  s+='<line class="lead" id="trcL'+i+'" x1="'+px+'" x2="'+px+'" y1="'+(py-7)+'" y2="'+(ly+6)+'"/><circle class="pin" id="trcP'+i+'" cx="'+px+'" cy="'+py+'" r="4"'+(o.g?' style="stroke:#A9B2AD"':'')+'/>';
-  if(o.ic)s+='<g class="ico" id="trcI'+i+'"><circle cx="'+px+'" cy="'+(ly-5)+'" r="'+(mob?10:11)+'"/><g transform="translate('+(px-7)+','+(ly-12)+') scale(.5833)"><path d="'+ICO[o.ic]+'"/></g></g>';
-  s+='<text class="lab'+(o.g?' g':'')+'" id="trcT'+i+'" x="'+(px-(o.ic?17:8))+'" y="'+ly+'" text-anchor="end"></text>'});
- var tdx=x(T1);s+='<line class="lead" id="trcToday" x1="'+tdx+'" x2="'+tdx+'" y1="'+Tp+'" y2="'+y(0)+'"/><text class="lab" id="trcTTT" x="'+(tdx+6)+'" y="'+(y(0)-10)+'"></text>';
+ var bex=x(d('2026-10-31')),bey=y(F(d('2026-10-31'))),bly=bey-(mob?30:58);s+='<line class="be" x1="'+bex+'" x2="'+bex+'" y1="'+(bly+6)+'" y2="'+y(0)+'"/>'+'<text class="bet" x="'+(bex-6)+'" y="'+bly+'" text-anchor="end">Breakeven'+(mob?'':'<tspan class="s" x="'+(bex-6)+'" dy="16">October 2026</tspan>')+'</text>';
+ s+='<path class="pln" d="'+path(T3,T4,x,y)+'"/></g>';
+ var LB=[{t:T1,v:TOTAL,a:fmt(TOTAL),b:'sold to date',up:mob?96:70,dx:mob?-4:10,an:mob?'end':'start',ld:1},
+         {t:T3,v:FIN,a:fmt(FIN),b:mob?'contracted':'December, contracted',up:mob?-26:-30,dx:mob?6:12,an:'start'},
+         {t:T4,v:PL,a:fmt(PL),b:'June 2027',up:mob?30:34,dx:-10,an:'end'}];
+ LB.forEach(function(o,i){var px=x(o.t),py=y(o.v),ly=py-o.up;
+  if(o.ld)s+='<line class="lead gd" id="trcL'+i+'" x1="'+px+'" x2="'+px+'" y1="'+(py-8)+'" y2="'+(ly+20)+'"/>';
+  s+='<circle class="pin" id="trcP'+i+'" cx="'+px+'" cy="'+py+'" r="5"/><text class="lab gd" id="trcT'+i+'" x="'+(px+o.dx)+'" y="'+ly+'" text-anchor="'+o.an+'"></text>'});
+ var tdx=x(T1);s+='<line class="lead" style="display:none" id="trcToday" x1="'+tdx+'" x2="'+tdx+'" y1="'+Tp+'" y2="'+y(0)+'"/><text class="lab" style="display:none" id="trcTTT" x="'+(tdx+6)+'" y="'+(y(0)-10)+'"></text>';
  s+='<circle class="halo" id="trcHa" cx="'+x(T0)+'" cy="'+y(0)+'" r="12"/><circle class="head" id="trcHd" cx="'+x(T0)+'" cy="'+y(0)+'" r="6"/><g id="trcTags"></g></svg>';
  host.innerHTML=s;G={x:x,y:y,W:W,LB:LB};num.textContent='USD 0';pln.textContent='USD 0';plw.classList.add('on');plw.classList.remove('win');mainEl.classList.remove('dim');num.style.fontSize=pln.style.fontSize=mainEl.style.opacity='';}
 function type(id,o,run,grey){var el=document.getElementById('trcT'+id);if(!el)return;var A=o.a,Bs=o.b,k=0,N=A.length+Bs.length;var l=document.getElementById('trcL'+id),p=document.getElementById('trcP'+id);if(l)l.classList.add('on');if(p)p.classList.add('on');var ic=document.getElementById('trcI'+id);if(ic)ic.classList.add('on');
  (function f(){if(run!==RUN)return;k++;var a=A.slice(0,Math.min(k,A.length)),b=k>A.length?Bs.slice(0,k-A.length):'';el.innerHTML=a+(b?'<tspan class="s" x="'+el.getAttribute('x')+'" dy="16">'+b+'</tspan>':'');if(k<N)setTimeout(f,RED?0:40)})()}
 function head(X,v){['trcHd','trcHa'].forEach(function(id){var e=document.getElementById(id);e.setAttribute('cx',X);e.setAttribute('cy',v)})}
 function hcol(c){document.getElementById('trcHd').style.fill=c;document.getElementById('trcHa').style.fill=c}
-function finish(run){G.LB.forEach(function(o,i){type(i,o,run)});document.getElementById('trcToday').classList.add('on');type('TT',{a:'Today',b:G.W<600?'':'30 Nov'},run);document.getElementById('trcCR').setAttribute('width',G.W);head(G.x(T4),G.y(PL));hcol('#A9B2AD');num.textContent=fmt(FIN);pln.textContent=fmt(PL);plw.classList.add('on','win');mainEl.classList.add('dim')}
+function finish(run){G.LB.forEach(function(o,i){type(i,o,run)});document.getElementById('trcToday').classList.add('on');type('TT',{a:'Today',b:G.W<600?'':'30 Nov'},run);document.getElementById('trcCR').setAttribute('width',G.W);head(G.x(T4),G.y(PL));hcol('#C8A24A');num.textContent=fmt(FIN);pln.textContent=fmt(PL);plw.classList.add('on','win');mainEl.classList.add('dim')}
 /* tramos: real jun-30 nov (16 s), diciembre en preparación (3 s), plan ene-mar (7 s) */
 var SEG=[[T0,T1,16000],[T1,T3,3000],[T3,T4,13000]];
 function run(){var me=++RUN;build();if(RED){finish(me);return}
@@ -1310,9 +1319,9 @@ function run(){var me=++RUN;build();if(RED){finish(me);return}
   if(seg==0){while(k<INV.length&&d(INV[k][0])<=T){tag(X,Y,'+'+fmt(INV[k][1]).replace('USD ',''));k++}var c=0;for(var j=0;j<k;j++)c+=INV[j][1];num.textContent=fmt(c);pln.textContent=fmt(c)}
   else if(seg==1){num.textContent=fmt(TOTAL+(FIN-TOTAL)*e);pln.textContent=num.textContent}
   else{pln.textContent=fmt(Math.max(FIN,F(T)));if(!SZ)SZ=[parseFloat(getComputedStyle(num).fontSize),parseFloat(getComputedStyle(pln).fontSize)];var z=q*q*(3-2*q);num.style.fontSize=(SZ[0]+(SZ[1]-SZ[0])*z)+'px';pln.style.fontSize=(SZ[1]+(SZ[0]-SZ[1])*z)+'px';mainEl.style.opacity=1-.65*z}
-  while(lb<G.LB.length&&G.LB[lb].t<=T+1){if(G.LB[lb].g){var r=G.LB[lb];tag(G.x(r.t),G.y(r.v),'',1)}type(lb,G.LB[lb],me);lb++}
+  while(lb<G.LB.length&&G.LB[lb].t<=T+1){type(lb,G.LB[lb],me);lb++}
   if(q>=1){if(seg==0){document.getElementById('trcToday').classList.add('on');type('TT',{a:'Today',b:G.W<600?'':'30 Nov'},me)}
-   if(seg==1){num.textContent=fmt(FIN);plw.classList.add('on');hcol('#A9B2AD')}
+   if(seg==1){num.textContent=fmt(FIN);plw.classList.add('on');hcol('#C8A24A')}
    if(seg==2){pln.textContent=fmt(PL);plw.classList.add('win');mainEl.classList.add('dim');return}
    seg++;t0=now}
   requestAnimationFrame(f)})(t0)}
