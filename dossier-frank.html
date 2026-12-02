@@ -1013,10 +1013,10 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
   </div>
 </div></div><div class="wrap">
   <div class="trc" id="trc">
-    <div class="trc-head"><div class="trc-nums"><div class="trc-main" id="trcMain"><span>Sales, invoiced and under contract</span><b id="trcN">USD 0</b></div><div class="trc-pl" id="trcPlW"><i class="burst"></i><span>Total with our plan to June 2027</span><b id="trcPl">USD 0</b><em class="trc-ok">Volumes agreed with our buyers (contracts being signed), plus a planned 100 MT a month from our village collection points</em></div></div></div>
-    <div class="trc-chart" id="trcChart"></div><p class="trc-be">Breakeven: our cumulative result since June 2026 turned positive at 31 October 2026 (UGX −22.5M at 30 September, +135.2M at 31 October, +16.6M at 30 November). Source: management accounts, sales on invoice basis, draft and unaudited.</p>
+    <div class="trc-head"><div class="trc-nums"><div class="trc-main" id="trcMain"><span>Sales, invoiced and under contract</span><b id="trcN">USD 0</b></div><div class="trc-pl" id="trcPlW"><i class="burst"></i><span>Total with our plan to June 2027</span><b id="trcPl">USD 0</b><em class="trc-ok">Volumes agreed with our buyers (contracts being signed), plus a new 600 MT contract, 100 MT a month from January to June</em></div></div></div>
+    <div class="trc-chart" id="trcChart"></div>
     <div class="trc-row">
-      <div><span>Tonnes sold</span><b>567 MT</b><i class="trc-sub">local and export, since July</i></div>
+      <div><span>Tonnes under contract</span><b>1,467 MT</b><i class="trc-sub">567 MT already sold since July</i></div>
       <div><span>Export containers, Sep to Nov</span><b>20</b><i class="trc-sub">in 3 months · about 7 a month</i></div>
       <div><span>Where our cocoa went</span><div class="trc-lg"><figure><img src="assets/buyer-goodflow.png" alt="" /><figcaption>GoodFlow</figcaption></figure><figure><img src="assets/buyer-icam.png" alt="" /><figcaption>ICAM</figcaption></figure><figure><img src="assets/buyer-bohnkaf.png" alt="" /><figcaption>Bohnkaf</figcaption></figure></div></div>
     </div>
@@ -1252,9 +1252,9 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 var INV=[['2026-07-16',323977],['2026-09-01',69592],['2026-09-03',328578],['2026-09-17',343343],['2026-09-18',320689],['2026-09-30',329679],['2026-10-02',332300],['2026-10-29',326155],['2026-10-29',326155],['2026-11-04',317799],['2026-11-12',317799],['2026-11-20',292535]];
 function d(s){return +new Date(s+'T12:00:00')}
 var ICAM=5950.84,BK=6407.38,FIN=4223684;
-/* 2-dic: Iván suma 100 MT al mes de enero a junio 2027 (puntos de aldea, piloto ~104 t/mes), al precio medio ICAM. */
+/* 2-dic: Iván suma un contrato NUEVO de 600 MT, 100 MT al mes de enero a junio 2027 (distinto de P20264104), al precio medio ICAM. */
 var CP=100*ICAM;
-var PLAN=[['2026-12-31',FIN,'',''],['2027-01-31',FIN+100*BK+200*ICAM+CP,'+400 MT',' · Bohnkaf, ICAM, villages'],['2027-02-28',FIN+100*BK+400*ICAM+2*CP,'+300 MT',''],['2027-03-31',FIN+100*BK+600*ICAM+3*CP,'+300 MT',''],['2027-04-30',FIN+100*BK+600*ICAM+4*CP,'',''],['2027-05-31',FIN+100*BK+600*ICAM+5*CP,'',''],['2027-06-30',FIN+100*BK+600*ICAM+6*CP,'+100 MT',' a month, Apr to Jun']];
+var PLAN=[['2026-12-31',FIN,'',''],['2027-01-31',FIN+100*BK+200*ICAM+CP,'+'+fmt(100*BK+300*ICAM).replace('USD ',''),''],['2027-02-28',FIN+100*BK+400*ICAM+2*CP,'+'+fmt(300*ICAM).replace('USD ',''),''],['2027-03-31',FIN+100*BK+600*ICAM+3*CP,'+'+fmt(300*ICAM).replace('USD ',''),''],['2027-04-30',FIN+100*BK+600*ICAM+4*CP,'+'+fmt(CP).replace('USD ',''),''],['2027-05-31',FIN+100*BK+600*ICAM+5*CP,'+'+fmt(CP).replace('USD ',''),''],['2027-06-30',FIN+100*BK+600*ICAM+6*CP,'+'+fmt(CP).replace('USD ',''),'']];
 var PL=PLAN[PLAN.length-1][1];var PTOT=PL-FIN;
 var T0=d('2026-06-01'),T1=d('2026-11-30'),T3=d('2026-12-31'),T4=d('2027-06-30'),TOP=13e6;
 var KX=[];for(var w=T0;w<T1;w+=15*864e5)KX.push(w);KX.push(T1);var KY=KX.map(function(t){var c=0;INV.forEach(function(r){if(d(r[0])<=t)c+=r[1]});return c});
