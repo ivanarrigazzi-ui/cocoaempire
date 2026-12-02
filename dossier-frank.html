@@ -1016,8 +1016,8 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
     <div class="trc-head"><div class="trc-nums"><div class="trc-main" id="trcMain"><span>Sales, invoiced and under contract</span><b id="trcN">USD 0</b></div><div class="trc-pl" id="trcPlW"><i class="burst"></i><span>Total with our plan to June 2027</span><b id="trcPl">USD 0</b><em class="trc-ok">Volumes agreed with our buyers (contracts being signed), plus a new 600 MT contract, 100 MT a month from January to June</em></div></div></div>
     <div class="trc-chart" id="trcChart"></div>
     <div class="trc-row">
-      <div><span>Tonnes under contract</span><b>1,467 MT</b><i class="trc-sub">567 MT already sold since July</i></div>
-      <div><span>Export containers, Sep to Nov</span><b>20</b><i class="trc-sub">in 3 months · about 7 a month</i></div>
+      <div><span>Tonnes under contract</span><b>1,517 MT</b><i class="trc-sub">567 MT already sold since July</i></div>
+      <div><span>Export containers, first 12 months</span><b>58</b><i class="trc-sub">20 already sent</i></div>
       <div><span>Where our cocoa went</span><div class="trc-lg"><figure><img src="assets/buyer-goodflow.png" alt="" /><figcaption>GoodFlow</figcaption></figure><figure><img src="assets/buyer-icam.png" alt="" /><figcaption>ICAM</figcaption></figure><figure><img src="assets/buyer-bohnkaf.png" alt="" /><figcaption>Bohnkaf</figcaption></figure></div></div>
     </div>
     <p class="trc-note">SGS supervised the weighing and tally at loading of our first five export shipments, and the farms in our direct associations are geolocated for EUDR.</p>
@@ -1246,7 +1246,7 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 <script>
 /* Traction (30-nov, idea 1 + plan): curva suave del acumulado facturado (libro mayor a 30-nov, journal.json, 4100/4200; locales al cambio del libro).
    Diciembre: C10 + C11 bajo contrato, en preparación (FIN = 3.628.600 + 292.243 + 302.841).
-   Ene-jun 2027 en gris = plan de Iván (30-nov; 2-dic +100 MT/mes ene-jun): ene 100 MT Bohnkaf + 200 MT ICAM, feb 200 MT ICAM, mar 200 MT ICAM.
+   Ene-jun 2027 en gris = plan de Iván (30-nov; 2-dic +100 MT/mes ene-jun contrato nuevo; Bohnkaf: ene 100 FT (50 del 22664 + 50 extra por firmar), feb 50 y mar 50 orgánico del 22664): ene 100 MT Bohnkaf + 200 MT ICAM, feb 200 MT ICAM, mar 200 MT ICAM.
    Precios supuestos: ICAM 5.950,84 USD/MT (media C10 5.844,85 y C11 6.056,82); Bohnkaf 6.407,38 USD/MT (factura 0150). Se repite al volver a entrar. */
 (function(){var box=document.getElementById('trc');if(!box)return;var host=document.getElementById('trcChart'),num=document.getElementById('trcN'),pln=document.getElementById('trcPl'),plw=document.getElementById('trcPlW'),mainEl=document.getElementById('trcMain');
 var INV=[['2026-07-16',323977],['2026-09-01',69592],['2026-09-03',328578],['2026-09-17',343343],['2026-09-18',320689],['2026-09-30',329679],['2026-10-02',332300],['2026-10-29',326155],['2026-10-29',326155],['2026-11-04',317799],['2026-11-12',317799],['2026-11-20',292535]];
@@ -1254,7 +1254,7 @@ function d(s){return +new Date(s+'T12:00:00')}
 var ICAM=5950.84,BK=6407.38,FIN=4223684;
 /* 2-dic: Iván suma un contrato NUEVO de 600 MT, 100 MT al mes de enero a junio 2027 (distinto de P20264104), al precio medio ICAM. */
 var CP=100*ICAM;
-var PLAN=[['2026-12-31',FIN,'',''],['2027-01-31',FIN+100*BK+200*ICAM+CP,'+'+fmt(100*BK+300*ICAM).replace('USD ',''),''],['2027-02-28',FIN+100*BK+400*ICAM+2*CP,'+'+fmt(300*ICAM).replace('USD ',''),''],['2027-03-31',FIN+100*BK+600*ICAM+3*CP,'+'+fmt(300*ICAM).replace('USD ',''),''],['2027-04-30',FIN+100*BK+600*ICAM+4*CP,'+'+fmt(CP).replace('USD ',''),''],['2027-05-31',FIN+100*BK+600*ICAM+5*CP,'+'+fmt(CP).replace('USD ',''),''],['2027-06-30',FIN+100*BK+600*ICAM+6*CP,'+'+fmt(CP).replace('USD ',''),'']];
+var PLAN=[['2026-12-31',FIN,'',''],['2027-01-31',FIN+100*BK+200*ICAM+CP,'+'+fmt(100*BK+300*ICAM).replace('USD ',''),''],['2027-02-28',FIN+150*BK+400*ICAM+2*CP,'+'+fmt(50*BK+300*ICAM).replace('USD ',''),''],['2027-03-31',FIN+200*BK+600*ICAM+3*CP,'+'+fmt(50*BK+300*ICAM).replace('USD ',''),''],['2027-04-30',FIN+200*BK+600*ICAM+4*CP,'+'+fmt(CP).replace('USD ',''),''],['2027-05-31',FIN+200*BK+600*ICAM+5*CP,'+'+fmt(CP).replace('USD ',''),''],['2027-06-30',FIN+200*BK+600*ICAM+6*CP,'+'+fmt(CP).replace('USD ',''),'']];
 var PL=PLAN[PLAN.length-1][1];var PTOT=PL-FIN;
 var T0=d('2026-06-01'),T1=d('2026-11-30'),T3=d('2026-12-31'),T4=d('2027-06-30'),TOP=13e6;
 var KX=[];for(var w=T0;w<T1;w+=15*864e5)KX.push(w);KX.push(T1);var KY=KX.map(function(t){var c=0;INV.forEach(function(r){if(d(r[0])<=t)c+=r[1]});return c});
