@@ -1031,11 +1031,11 @@ nav.main a[aria-current]{color:#fff;position:relative}nav.main a[aria-current]:a
   </div>
 </div></div><div class="wrap">
   <div class="trc" id="trc">
-    <div class="trc-head"><div class="trc-nums"><div class="trc-main" id="trcMain"><span>Sales, invoiced and under contract</span><b id="trcN">USD 0</b></div><div class="trc-pl" id="trcPlW"><i class="burst"></i><span>Total with our plan to June 2027</span><b id="trcPl">USD 0</b><em class="trc-ok">Volumes agreed with our buyers (contracts being signed), plus a new 600 MT contract, 100 MT a month from January to June</em></div></div></div>
+    <div class="trc-head"><div class="trc-nums"><div class="trc-main" id="trcMain"><span>Sales, invoiced and under contract</span><b id="trcN">USD 0</b></div><div class="trc-pl" id="trcPlW"><i class="burst"></i><span>Total with our plan to March 2027</span><b id="trcPl">USD 0</b><em class="trc-ok">Volumes agreed with our buyers (contracts being signed), plus a new 300 MT contract, 150 MT a month in February and March</em></div></div></div>
     <div class="trc-chart" id="trcChart"></div>
     <div class="trc-row">
-      <div><span>Tonnes under contract</span><b>1,517 MT</b><i class="trc-sub">567 MT already sold since July</i></div>
-      <div><span>Export containers, first 12 months</span><b>58</b><i class="trc-sub">20 already sent</i></div>
+      <div><span>Tonnes under contract</span><b>1,217 MT</b><i class="trc-sub">567 MT already sold since July</i></div>
+      <div><span>Export containers, first 12 months</span><b>46</b><i class="trc-sub">20 already sent</i></div>
       <div><span>Where our cocoa went</span><div class="trc-lg"><figure><img src="assets/buyer-goodflow.png" alt="" /><figcaption>GoodFlow</figcaption></figure><figure><img src="assets/buyer-icam.png" alt="" /><figcaption>ICAM</figcaption></figure><figure><img src="assets/buyer-bohnkaf.png" alt="" /><figcaption>Bohnkaf</figcaption></figure></div></div>
     </div>
     <p class="trc-note">SGS supervised the weighing and tally at loading of our first five export shipments, and the farms in our direct associations are geolocated for EUDR.</p>
@@ -1265,17 +1265,16 @@ html.mnav-lock,html.mnav-lock body{overflow:hidden}
 <script>
 /* Traction (30-nov, idea 1 + plan): curva suave del acumulado facturado (libro mayor a 30-nov, journal.json, 4100/4200; locales al cambio del libro).
    Diciembre: C10 + C11 bajo contrato, en preparación (FIN = 3.628.600 + 292.243 + 302.841).
-   Ene-jun 2027 en gris = plan de Iván (30-nov; 2-dic +100 MT/mes ene-jun contrato nuevo; Bohnkaf: ene 100 FT (50 del 22664 + 50 extra por firmar), feb 100 orgánico del 22664 (2-dic tarde: Iván pasa los 100 a febrero)): ene 100 MT Bohnkaf + 200 MT ICAM, feb 200 MT ICAM, mar 200 MT ICAM.
+   Ene-mar 2027 en gris = plan de Iván (30-nov; 3-dic contrato nuevo 300 MT = 150 feb + 150 mar, sustituye a 100 MT/mes ene-jun; Bohnkaf: ene 100 FT (50 del 22664 + 50 extra por firmar), feb 100 orgánico del 22664 (2-dic tarde: Iván pasa los 100 a febrero)): ene 300 MT (100 Bohnkaf + 200 P20264104), feb 450 MT (100 Bohnkaf + 200 + 150 nuevo), mar 350 MT (200 + 150 nuevo).
    Precios supuestos: ICAM 5.950,84 USD/MT (media C10 5.844,85 y C11 6.056,82); Bohnkaf 6.407,38 USD/MT (factura 0150). Se repite al volver a entrar. */
 (function(){var box=document.getElementById('trc');if(!box)return;var host=document.getElementById('trcChart'),num=document.getElementById('trcN'),pln=document.getElementById('trcPl'),plw=document.getElementById('trcPlW'),mainEl=document.getElementById('trcMain');
 var INV=[['2026-07-16',323977],['2026-09-01',69592],['2026-09-03',328578],['2026-09-17',343343],['2026-09-18',320689],['2026-09-30',329679],['2026-10-02',332300],['2026-10-29',326155],['2026-10-29',326155],['2026-11-04',317799],['2026-11-12',317799],['2026-11-20',292535]];
 function d(s){return +new Date(s+'T12:00:00')}
 var ICAM=5950.84,BK=6407.38,FIN=4223684;
-/* 2-dic: Iván suma un contrato NUEVO de 600 MT, 100 MT al mes de enero a junio 2027 (distinto de P20264104), al precio medio ICAM. */
-var CP=100*ICAM;
-var PLAN=[['2026-12-31',FIN,'',''],['2027-01-31',FIN+100*BK+200*ICAM+CP,'+'+fmt(100*BK+300*ICAM).replace('USD ',''),'400 MT'],['2027-02-28',FIN+200*BK+400*ICAM+2*CP,'+'+fmt(100*BK+300*ICAM).replace('USD ',''),'400 MT'],['2027-03-31',FIN+200*BK+600*ICAM+3*CP,'+'+fmt(300*ICAM).replace('USD ',''),'300 MT'],['2027-04-30',FIN+200*BK+600*ICAM+4*CP,'+'+fmt(CP).replace('USD ',''),'100 MT'],['2027-05-31',FIN+200*BK+600*ICAM+5*CP,'+'+fmt(CP).replace('USD ',''),'100 MT'],['2027-06-30',FIN+200*BK+600*ICAM+6*CP,'+'+fmt(CP).replace('USD ',''),'100 MT']];
+/* 3-dic: el contrato NUEVO (distinto de P20264104) queda en 300 MT: 150 MT en febrero y 150 MT en marzo 2027, al precio medio ICAM (sustituye a los 600 MT, 100 MT/mes ene-jun). */
+var PLAN=[['2026-12-31',FIN,'',''],['2027-01-31',FIN+100*BK+200*ICAM,'+'+fmt(100*BK+200*ICAM).replace('USD ',''),'300 MT'],['2027-02-28',FIN+200*BK+400*ICAM+150*ICAM,'+'+fmt(100*BK+350*ICAM).replace('USD ',''),'450 MT'],['2027-03-31',FIN+200*BK+600*ICAM+300*ICAM,'+'+fmt(350*ICAM).replace('USD ',''),'350 MT']];
 var PL=PLAN[PLAN.length-1][1];var PTOT=PL-FIN;
-var T0=d('2026-06-01'),T1=d('2026-11-30'),T3=d('2026-12-31'),T4=d('2027-06-30'),TOP=13e6;
+var T0=d('2026-06-01'),T1=d('2026-11-30'),T3=d('2026-12-31'),T4=d('2027-03-31'),TOP=13e6;
 var KX=[];for(var w=T0;w<T1;w+=15*864e5)KX.push(w);KX.push(T1);var KY=KX.map(function(t){var c=0;INV.forEach(function(r){if(d(r[0])<=t)c+=r[1]});return c});
 var TOTAL=KY[KY.length-1];
 KX.push(T3);KY.push(FIN);PLAN.slice(1).forEach(function(r){KX.push(d(r[0]));KY.push(r[1])});
@@ -1290,16 +1289,16 @@ function path(ta,tb,x,y){var p='',X0=x(ta),X1=x(tb);for(var X=X0;X<=X1+0.1;X+=2)
 var ICO={coin:'M5 8c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 8v4c0 1.7 3.1 3 7 3s7-1.3 7-3V8M5 12v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4',seal:'M12 3a6 6 0 1 0 0 12a6 6 0 1 0 0-12zM9.5 9l1.8 1.8 3.2-3.3M9 14.2L7.5 21l4.5-2.5 4.5 2.5-1.5-6.8',rocket:'M12 3c3 2 4.5 5.5 4.5 9.5l-2 3h-5l-2-3C7.5 8.5 9 5 12 3zM12 8.4a1.6 1.6 0 1 0 0 3.2a1.6 1.6 0 1 0 0-3.2zM7.5 12.5L5 15.5l2.5.5M16.5 12.5l2.5 3-2.5.5M10.5 18.5L12 21l1.5-2.5',box:'M3 8l9-4 9 4v8l-9 4-9-4zM3 8l9 4 9-4M12 12v8',flag:'M6 21V4M6 4h11l-2.5 3.5L17 11H6'};
 function build(){var W=host.clientWidth,mob=W<600,H=Math.max(240,Math.min(mob?330:406,(window.innerHeight||800)-box.querySelector('.trc-head').offsetHeight-300)),L=mob?30:44,R=mob?6:14,Tp=mob?60:62,B=mob?46:30;
  function x(t){return L+(t-T0)/(T4-T0)*(W-L-R)}function y(v){return Tp+(1-v/TOP)*(H-Tp-B)}
- var s='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="Cumulative sales since June 2026 and plan to June 2027">';
+ var s='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="Cumulative sales since June 2026 and plan to March 2027">';
  s+='<defs><linearGradient id="trcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16764F" stop-opacity=".30"/><stop offset="1" stop-color="#16764F" stop-opacity="0"/></linearGradient><clipPath id="trcClip"><rect id="trcCR" x="0" y="0" width="0" height="'+H+'"/></clipPath></defs>';
  /* 2-dic: barras = toneladas de cada mes (escala 400 MT = 10M del eje), curva dorada = cash acumulado */
- var MT=[[6,53.754,'a'],[8,213.205,'a'],[9,150.15,'a'],[10,150.15,'a'],[11,100,'p'],[12,400,'f'],[13,400,'f'],[14,300,'f'],[15,100,'f'],[16,100,'f'],[17,100,'f']],bars='';
+ var MT=[[6,53.754,'a'],[8,213.205,'a'],[9,150.15,'a'],[10,150.15,'a'],[11,100,'p'],[12,300,'f'],[13,450,'f'],[14,350,'f']],bars='';
  var BR=[];MT.forEach(function(r,bi){var a=x(+new Date(2026,r[0],1,12)),b=Math.min(x(+new Date(2026,r[0]+1,1,12)),W-R),bw=(b-a)*.56,cx=(a+b)/2,t=y(r[1]*25000);
   BR.push({a:a,b:b,t:t});bars+='<rect class="bar '+r[2]+'" id="trcB'+bi+'" x="'+(cx-bw/2)+'" y="'+t+'" width="'+bw+'" height="'+(y(0)-t)+'" rx="2"/>'+'<text class="bn'+(mob?' m ':' ')+r[2]+'" id="trcBN'+bi+'" x="'+cx+'" y="'+(mob?y(0)+14:y(0)-9)+'" text-anchor="middle">'+Math.round(r[1])+'</text>'});
  s+='<g class="lg" transform="translate('+L+','+(mob?12:20)+')"><rect width="12" height="12" y="-10" rx="2" class="bar a"/><text x="18">'+(mob?'Tonnes':'Tonnes shipped')+'</text><rect x="'+(mob?78:140)+'" width="12" height="12" y="-10" rx="2" class="bar f"/><text x="'+(mob?96:158)+'">'+(mob?'Planned':'Tonnes planned')+'</text><rect x="'+(mob?162:300)+'" y="-6" width="20" height="4" rx="2" class="lgc"/><text x="'+(mob?188:326)+'">'+(mob?'Cash':'Cumulative cash (USD)')+'</text></g>';
  [3,6,9,12].forEach(function(k){s+='<line class="ax" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(k*1e6)+'" y2="'+y(k*1e6)+'"/><text class="tx y" x="0" y="'+(y(k*1e6)+4)+'">'+k+'M</text>'});
  s+='<line class="ax ax0" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(0)+'" y2="'+y(0)+'"/>';
- var MS=['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'];MS.forEach(function(k,i){var a=new Date(2026,5+i,1,12),b=new Date(2026,6+i,1,12),xa=x(+a),xb=Math.min(x(+b),W-R);s+='<text class="tx" x="'+((xa+xb)/2)+'" y="'+(H-8)+'" text-anchor="middle">'+(mob?k.charAt(0):k+(i==7?" '27":''))+'</text>'});
+ var MS=['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];MS.forEach(function(k,i){var a=new Date(2026,5+i,1,12),b=new Date(2026,6+i,1,12),xa=x(+a),xb=Math.min(x(+b),W-R);s+='<text class="tx" x="'+((xa+xb)/2)+'" y="'+(H-8)+'" text-anchor="middle">'+(mob?k.charAt(0):k+(i==7?" '27":''))+'</text>'});
  s+=bars+'<g clip-path="url(#trcClip)"><path class="ln" d="'+path(T0,T1,x,y)+'"/>';
  s+='<path class="dash" d="'+path(T1,T3,x,y)+'"/>';
  /* 2-dic: breakeven según management accounts a 30-nov (acumulado UGX: 30-sep −22,5 M; 31-oct +135,2 M, primer cierre positivo; 30-nov +16,6 M) */
@@ -1307,7 +1306,7 @@ function build(){var W=host.clientWidth,mob=W<600,H=Math.max(240,Math.min(mob?33
  s+='<path class="pln" d="'+path(T3,T4,x,y)+'"/></g>'+beS;
  var LB=[{t:T1,v:TOTAL,a:fmt(TOTAL),b:'sold to date',up:mob?96:70,dx:mob?-4:10,an:mob?'end':'start',ld:1},
          {t:T3,v:FIN,a:fmt(FIN),b:mob?'contracted':'December, contracted',up:mob?-26:-30,dx:mob?6:12,an:'start'},
-         {t:T4,v:PL,a:fmt(PL),b:'June 2027',up:mob?30:34,dx:-10,an:'end'}];
+         {t:T4,v:PL,a:fmt(PL),b:'March 2027',up:mob?30:34,dx:-10,an:'end'}];
  LB.forEach(function(o,i){var px=x(o.t),py=y(o.v),ly=py-o.up;
   if(o.ld)s+='<line class="lead gd" id="trcL'+i+'" x1="'+px+'" x2="'+px+'" y1="'+(py-8)+'" y2="'+(ly+20)+'"/>';
   s+='<circle class="pin" id="trcP'+i+'" cx="'+px+'" cy="'+py+'" r="5"/><text class="lab gd" id="trcT'+i+'" x="'+(px+o.dx)+'" y="'+ly+'" text-anchor="'+o.an+'"></text>'});
@@ -1319,7 +1318,7 @@ function type(id,o,run,grey){var el=document.getElementById('trcT'+id);if(!el)re
 function head(X,v){['trcHd','trcHa'].forEach(function(id){var e=document.getElementById(id);e.setAttribute('cx',X);e.setAttribute('cy',v)})}
 function hcol(c){document.getElementById('trcHd').style.fill=c;document.getElementById('trcHa').style.fill=c}
 function finish(run){G.LB.forEach(function(o,i){type(i,o,run)});document.getElementById('trcToday').classList.add('on');type('TT',{a:'Today',b:G.W<600?'':'30 Nov'},run);document.getElementById('trcCR').setAttribute('width',G.W);head(G.x(T4),G.y(PL));hcol('#C8A24A');num.textContent=fmt(FIN);pln.textContent=fmt(PL);plw.classList.add('on','win');mainEl.classList.add('dim')}
-/* tramos: real jun-30 nov (16 s), diciembre en preparación (3 s), plan ene-mar (7 s) */
+/* tramos: real jun-30 nov (16 s), diciembre en preparación (3 s), plan ene-mar (13 s) */
 var SEG=[[T0,T1,16000],[T1,T3,3000],[T3,T4,13000]];
 function run(){var me=++RUN;build();if(RED){finish(me);return}
  var SZ=null,k=0,lb=0,lastTag=null,tags=document.getElementById('trcTags'),seg=0,t0=performance.now();
