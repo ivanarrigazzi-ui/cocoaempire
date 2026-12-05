@@ -1,2 +1,3 @@
 /onboarding /logistics-onboarding 301
 /quality /quality-onboarding 301
+/verify/*  https://platform.cocoaempire.com/eudr-check/verify/:splat  302
