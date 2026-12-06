@@ -185,6 +185,29 @@ label{display:block;font-size:14px;font-weight:600;margin:18px 0 7px}label i{fon
 .ft-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.22);margin-top:26px;padding-top:16px;font-size:12.5px;color:rgba(255,255,255,.6)}
 .ft-bot a{color:rgba(255,255,255,.8);text-decoration:none;margin-right:18px}.ft-bot a:hover{color:#fff}.ft-sep{margin-right:18px;opacity:.5}
 .legal{font-size:12px;color:var(--ink-3);opacity:.75;line-height:1.6;padding:28px 0 40px}
+/* Una sola pantalla en ordenador (5-dic): todo, footer incluido, sin bajar. Las medidas se ajustan a la altura. */
+@media(min-width:1021px){
+  body{display:flex;flex-direction:column;min-height:100vh}.hero{flex:1 0 auto}
+  .hero{padding:calc(82px + 3.2vh) 0 2.6vh}
+  h1{font-size:clamp(38px,min(4.3vw,6.4vh),60px);margin-top:1.6vh}
+  .lead{font-size:17.5px;margin-top:1.3vh}
+  .how{margin-top:3vh}.how h2{margin-bottom:.5vh}
+  .step{padding:.85vh 0}.step .ic,.step .ic svg{width:48px;height:48px}
+  .rule{margin-top:6px}.fmt{margin-top:1.4vh}
+  #plots{height:clamp(110px,16vh,150px)}
+  .drop{min-height:clamp(118px,16vh,168px);padding:14px 22px}.drop .up{width:44px;height:44px;margin-bottom:2px}
+  .hint{margin-top:6px}.acts{margin-top:2vh}
+  .ft{margin-top:0;padding:22px 0 14px}
+  .ft-top{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+  .ft-disc{margin:0;font-size:11.5px;line-height:1.55;max-width:none}
+  .ft-bot{margin-top:14px;padding-top:12px}
+}
+@media(min-width:1021px) and (max-height:760px){
+  .hero{padding-bottom:1.4vh}.lead{font-size:16px;margin-top:.8vh}.how{margin-top:2vh}.how h2{font-size:15.5px}
+  .step{padding:.5vh 0}.step b{font-size:14.5px}.step span{font-size:13.5px;line-height:1.4}.step .ic,.step .ic svg{width:42px;height:42px}
+  .rule,.hint{font-size:12.5px}.drop{min-height:112px}.drop .up{display:none}
+  .ft{padding:16px 0 10px}.ft-logo{height:28px}.ft-disc{font-size:11px;line-height:1.5}.ft-bot{margin-top:10px;padding-top:9px}
+}
 @media(max-width:1020px){.hero{padding-top:100px}.hero .wrap{display:flex;flex-direction:column;gap:0}.hero .wrap>div:first-child{display:contents}.eu{align-self:flex-start}.panel{order:1;margin-top:28px}.how{order:2;margin-top:44px}}
 @media(max-width:760px){header .bar{padding:0 20px;height:66px}header .logo{height:30px}header .nv{gap:0}header .nv a:not(.tk){display:none}header .nv .tk{padding:10px 16px;font-size:14px}.wrap{padding:0 20px}
   .hero{padding:86px 0 32px}h1{font-size:38px}.lead{font-size:16.5px}.how{order:3}.sum{gap:30px}.sum b{font-size:40px}#mapa{height:280px}
@@ -273,8 +296,7 @@ label{display:block;font-size:14px;font-weight:600;margin:18px 0 7px}label i{fon
 </div></section>
 
 <footer class="ft"><div class="wrap">
-  <div class="ft-top"><img src="assets/logo-horizontal-white.png" alt="Cocoa Empire" class="ft-logo"><a class="ft-cta" href="/contact">Request an offer <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
-  <p class="ft-disc">Sources: EU JRC Global Forest Cover 2020; University of Maryland / Hansen Global Forest Change; Global Forest Watch integrated alerts; OpenStreetMap protected areas. This is a screening aid, not a certificate of EUDR compliance: a Review result needs a closer look, and a Pass does not replace your own due diligence, including legality. Each plot given as a GPS point is screened as a circle of its declared area; each polygon is screened inside its outline.</p>
+  <div class="ft-top"><img src="assets/logo-horizontal-white.png" alt="Cocoa Empire" class="ft-logo"><p class="ft-disc">Sources: EU JRC Global Forest Cover 2020; University of Maryland / Hansen Global Forest Change; Global Forest Watch integrated alerts; OpenStreetMap protected areas. This is a screening aid, not a certificate of EUDR compliance: a Review result needs a closer look, and a Pass does not replace your own due diligence, including legality. Each plot given as a GPS point is screened as a circle of its declared area; each polygon is screened inside its outline.</p><a class="ft-cta" href="/contact">Request an offer <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></div>
   <div class="ft-bot"><div><a href="/legal">Legal</a><a href="/privacy">Privacy</a><a href="/disclosures">Disclosures</a><span class="ft-sep">|</span><span>Cocoa Empire Uganda Limited. Reg. Nº 80034469703707</span></div><span>© 2026 Cocoa Empire. All rights reserved.</span></div>
 </div></footer>
 
