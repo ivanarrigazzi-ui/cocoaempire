@@ -62,13 +62,45 @@ h1 em{font-style:normal;color:var(--deep)}
 textarea,input,select{width:100%;font:15px/1.5 Inter,sans-serif;border:1px solid var(--field);border-radius:8px;padding:12px 14px;color:var(--ink);background:#fff;transition:border-color .2s,box-shadow .2s}
 textarea{font-family:ui-monospace,Menlo,monospace;font-size:14px;resize:vertical}
 #plots{height:150px;margin-top:12px}
-#geo{height:84px;margin-top:10px}
+#geo{height:110px;margin-top:10px}#geo[hidden]{display:none}
 textarea:focus,input:focus,select:focus{outline:0;border-color:var(--emerald);box-shadow:0 0 0 3px rgba(31,129,98,.15)}
 .tab[hidden]{display:none}
-.drop{margin-top:12px;border:1.5px dashed var(--field);border-radius:10px;padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:border-color .2s,background .2s}
-.drop:hover,.drop.on{border-color:var(--emerald);background:var(--soft)}
-.drop b{font-weight:600}.drop small{display:block;color:var(--ink-3);font-size:13px}
-.drop .file{margin-left:auto;font-size:13px;color:var(--deep);font-weight:600}
+.seg button:focus{outline:0}.seg button:focus-visible{box-shadow:0 0 0 2px rgba(31,129,98,.35)}
+/* Zona de subida de polígonos: tranquila en reposo, viva al arrastrar, tarjeta de fichero al cargar. */
+.drop{margin-top:14px;position:relative;min-height:168px;border:1.5px dashed #B9CCC2;border-radius:14px;background:linear-gradient(180deg,#FAFCFB,#F3F7F5);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:22px;cursor:pointer;transition:border-color .25s,background .25s,transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}
+.drop:hover{border-color:var(--emerald);background:linear-gradient(180deg,#F6FBF8,#EDF5F0)}
+.drop:focus-within{box-shadow:0 0 0 3px rgba(31,129,98,.15)}
+.drop .up{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 2px 8px -2px rgba(14,88,69,.25);display:grid;place-items:center;color:var(--emerald);margin-bottom:6px;transition:background .25s,color .25s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.drop:hover .up{transform:translateY(-2px)}
+.drop .t1{font-weight:600;font-size:15.5px;color:var(--ink)}.drop .t1 .on-txt{display:none}
+.drop .t2{font-size:13.5px;color:var(--ink-2)}.drop .t2 u{color:var(--deep);text-decoration-color:rgba(14,88,69,.35);text-underline-offset:3px;font-weight:600}
+.drop .ch{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--ink-3)}
+.drop .ch code{font:12px ui-monospace,Menlo,monospace;color:var(--deep);background:#fff;border:1px solid #D3DAD6;padding:2px 8px;border-radius:999px}
+/* arrastrando por la página: la zona llama la atención */
+body.arr .drop{border-color:var(--emerald);animation:llama 1.4s ease-in-out infinite}
+@keyframes llama{50%{box-shadow:0 0 0 6px rgba(31,129,98,.10)}}
+/* encima de la zona: se abre para recibir */
+.drop.on{border:2px solid var(--emerald);background:#E7F1EC;transform:scale(1.015);animation:none;box-shadow:0 0 0 8px rgba(31,129,98,.12),0 18px 40px -18px rgba(14,88,69,.45)}
+.drop.on .up{background:var(--deep);color:#fff;animation:bota .7s ease-in-out infinite}
+.drop.on .t1 .off-txt{display:none}.drop.on .t1 .on-txt{display:inline}
+.drop.on .t2,.drop.on .ch{opacity:.45}
+@keyframes bota{50%{transform:translateY(-6px)}}
+/* fichero rechazado */
+.drop.mal{border-color:#C0392B;animation:tiembla .4s}
+@keyframes tiembla{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+/* fichero cargado */
+.fcard{margin-top:14px;display:none;align-items:center;gap:14px;border:1px solid #D3DAD6;border-radius:14px;padding:16px 18px;background:#fff;box-shadow:0 6px 18px -12px rgba(14,88,69,.35)}
+.fcard.on{display:flex;animation:entra .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes entra{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.fcard .fi{width:42px;height:42px;border-radius:10px;background:#E7F1EC;color:var(--deep);display:grid;place-items:center;flex:none;position:relative}
+.fcard .fi i{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:var(--emerald);display:grid;place-items:center;animation:pop .5s .15s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0)}}
+.fcard b{display:block;font-weight:600;font-size:14.5px;color:var(--ink);word-break:break-all}
+.fcard small{font-size:13px;color:var(--emerald);font-weight:500}
+.fcard .x{margin-left:auto;border:0;background:none;color:var(--ink-3);font:500 13.5px Inter,sans-serif;cursor:pointer;padding:6px 8px;border-radius:6px}
+.fcard .x:hover{color:var(--ink);background:var(--paper)}
+.paste{margin-top:12px;background:none;border:0;padding:0;font:500 13.5px Inter,sans-serif;color:var(--ink-2);cursor:pointer;text-decoration:underline;text-decoration-color:#C9D2CD;text-underline-offset:3px}
+.paste:hover{color:var(--deep)}
 .hint{font-size:13px;color:var(--ink-3);margin-top:8px}
 .acts{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
 .link{background:none;border:0;font:600 14.5px Inter,sans-serif;color:var(--deep);cursor:pointer;padding:6px 2px;border-bottom:1.5px solid rgba(14,88,69,.25);transition:border-color .2s}
@@ -191,10 +223,16 @@ label{display:block;font-size:14px;font-weight:600;margin:18px 0 7px}label i{fon
     </div>
     <div class="tab" id="pPol" role="tabpanel" aria-labelledby="tPol" hidden>
       <div class="fmt">Upload a <b>GeoJSON</b> or <b>KML</b> file with one polygon per plot. The plot name is read from the <code>name</code> property.</div>
-      <label class="drop" id="drop" style="margin-bottom:0;font-weight:400"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F8162" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-        <span><b>Drop your file here</b> or choose it<small>.geojson, .json or .kml · up to 200 plots</small></span><span class="file" id="fname"></span>
-        <input type="file" id="fichero" accept=".geojson,.json,.kml,application/geo+json,application/vnd.google-earth.kml+xml" hidden></label>
-      <textarea id="geo" spellcheck="false" aria-label="Or paste GeoJSON" placeholder='Or paste GeoJSON: {"type":"FeatureCollection","features":[…]}'></textarea>
+      <label class="drop" id="drop">
+        <span class="up"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6.5 9.5 5.5-5.5 5.5 5.5"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg></span>
+        <span class="t1"><span class="off-txt">Drop your GeoJSON or KML file here</span><span class="on-txt">Release to upload</span></span>
+        <span class="t2">or <u>browse your computer</u></span>
+        <span class="ch"><code>.geojson</code><code>.json</code><code>.kml</code><span>· up to 200 plots</span></span>
+        <input type="file" id="fichero" accept=".geojson,.json,.kml,application/geo+json,application/json,application/vnd.google-earth.kml+xml" hidden></label>
+      <div class="fcard" id="fcard"><span class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 7 12 3l7 5-2 11H7z"/></svg><i><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i></span>
+        <span><b id="fname"></b><small id="fcount"></small></span><button type="button" class="x" id="fquita">Change file</button></div>
+      <button type="button" class="paste" id="pegar">Or paste GeoJSON instead</button>
+      <textarea id="geo" spellcheck="false" aria-label="Paste GeoJSON" placeholder='{"type":"FeatureCollection","features":[…]}' hidden></textarea>
       <div class="hint">Use plot codes, not farmer names. Plot names and outlines appear on the report and its verification page.</div>
     </div>
     <div class="acts"><button class="go" id="go"><span class="ring"></span><span class="lb" id="goLb">Check my plots</span><span class="ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bar"></span></button>
@@ -268,19 +306,40 @@ function pestana(m){MODO=m;const a=m==="pts"?$("tPts"):$("tPol");
 $("tPts").onclick=()=>pestana("pts");$("tPol").onclick=()=>pestana("pol");
 addEventListener("load",()=>pestana(MODO));document.fonts&&document.fonts.ready.then(()=>pestana(MODO));
 
-/* Fichero GeoJSON / KML */
-function leerFichero(f){if(!f)return;if(f.size>3e6){$("estado").textContent="The file is too large (max. 3 MB). Please simplify the polygons or split the file.";return}
-  const r=new FileReader();r.onload=()=>{GEO=String(r.result);$("geo").value="";$("fname").textContent=f.name;$("estado").textContent=""};r.readAsText(f)}
+/* Fichero GeoJSON / KML: se lee en el navegador, se cuentan los polígonos y se enseña como tarjeta. */
+function cuenta(t){t=String(t||"").trim();
+  if(t[0]==="{"||t[0]==="["){let j;try{j=JSON.parse(t)}catch(e){return{err:"This file is not valid GeoJSON."}}
+    const fs=[].concat(j).flatMap(x=>x&&x.type==="FeatureCollection"?x.features||[]:x&&x.type==="Feature"?[x]:[{geometry:x}]);
+    const g=fs.map(f=>f&&f.geometry&&f.geometry.type);const n=g.filter(x=>x==="Polygon"||x==="MultiPolygon").length,p=g.filter(x=>x==="Point"||x==="MultiPoint").length;
+    if(!n&&p)return{err:"This file has GPS points, not polygons. Use the GPS points tab."};if(!n)return{err:"No polygons found in this file."};return{n}}
+  if(/<kml[\s>]|<Placemark/i.test(t)){const n=(t.match(/<Placemark[\s\S]*?<\/Placemark>/gi)||[]).filter(m=>/<Polygon/i.test(m)).length;return n?{n}:{err:"No polygons found in this KML file."}}
+  if(/^PK/.test(t))return{err:"KMZ is a zipped KML. Unzip it, or export as KML, and upload the .kml file."};
+  return{err:"Use a GeoJSON (.geojson, .json) or KML (.kml) file."}}
+function mal(m){GEO="";$("estado").textContent=m;const d=$("drop");d.classList.remove("mal");void d.offsetWidth;d.classList.add("mal");$("fichero").value=""}
+function cargado(nombre,texto){$("drop").classList.remove("mal");const c=cuenta(texto);if(c.err)return mal(c.err);
+  if(c.n>200)return mal("Up to 200 plots per check. Please split your file.");
+  GEO=texto;$("geo").value="";$("geo").hidden=true;$("fname").textContent=nombre;$("fcount").textContent=c.n+(c.n===1?" polygon found":" polygons found");
+  $("drop").style.display="none";$("pegar").style.display="none";$("fcard").classList.remove("on");void $("fcard").offsetWidth;$("fcard").classList.add("on");$("estado").textContent=""}
+function quita(){GEO="";$("fichero").value="";$("fcard").classList.remove("on");$("drop").style.display="";$("pegar").style.display=""}
+function leerFichero(f){if(!f)return;if(f.size>3e6)return mal("The file is too large (max. 3 MB). Please simplify the polygons or split the file.");
+  if(/\.kmz$/i.test(f.name))return mal("KMZ is a zipped KML. Unzip it, or export as KML, and upload the .kml file.");
+  const r=new FileReader();r.onload=()=>cargado(f.name,String(r.result));r.readAsText(f)}
 $("fichero").onchange=e=>leerFichero(e.target.files[0]);
-["dragenter","dragover"].forEach(t=>$("drop").addEventListener(t,e=>{e.preventDefault();$("drop").classList.add("on")}));
-["dragleave","drop"].forEach(t=>$("drop").addEventListener(t,e=>{e.preventDefault();$("drop").classList.remove("on")}));
-$("drop").addEventListener("drop",e=>leerFichero(e.dataTransfer.files[0]));
-$("geo").oninput=()=>{GEO="";$("fname").textContent=""};
+$("fquita").onclick=()=>{quita();$("fichero").click()};
+$("pegar").onclick=()=>{$("geo").hidden=false;$("geo").focus();$("pegar").style.display="none"};
+/* Arrastrar: en cualquier parte de la página se pasa a «Polygons» y la zona llama; encima, se abre. */
+let prof=0;const conFichero=e=>e.dataTransfer&&[...e.dataTransfer.types].includes("Files");
+addEventListener("dragenter",e=>{if(!conFichero(e))return;e.preventDefault();if(++prof===1){$("drop").classList.remove("mal");$("estado").textContent="";if(MODO!=="pol")pestana("pol");if(GEO)quita();document.body.classList.add("arr")}});
+addEventListener("dragleave",e=>{if(!conFichero(e))return;if(--prof<=0){prof=0;document.body.classList.remove("arr");$("drop").classList.remove("on")}});
+addEventListener("dragover",e=>{if(!conFichero(e))return;e.preventDefault();$("drop").classList.toggle("on",$("drop").contains(e.target))});
+addEventListener("drop",e=>{if(!conFichero(e))return;e.preventDefault();prof=0;document.body.classList.remove("arr");const sobre=$("drop").classList.contains("on");$("drop").classList.remove("on");
+  if(sobre||$("entrada").contains(e.target))leerFichero(e.dataTransfer.files[0])});
+$("geo").oninput=()=>{GEO=""};
 
 const EJ_PTS="Plot 01, 0.7085, 30.0640, 1.2\nPlot 02, 0.8150, 30.0700, 2\nPlot 03, 0.6950, 30.0520, 0.8";
 const cuad=(n,lat,lon,d)=>({type:"Feature",properties:{name:n},geometry:{type:"Polygon",coordinates:[[[lon-d,lat-d],[lon+d,lat-d],[lon+d*1.15,lat+d],[lon-d*.9,lat+d*1.05],[lon-d,lat-d]]]}});
 const EJ_POL=JSON.stringify({type:"FeatureCollection",features:[cuad("Plot 11",0.7085,30.0640,.00115),cuad("Plot 12",0.8150,30.0700,.0012),cuad("Plot 13",0.6950,30.0520,.0009)]});
-$("ej").onclick=()=>{if(MODO==="pts")$("plots").value=EJ_PTS;else{$("geo").value=EJ_POL;GEO="";$("fname").textContent=""}};
+$("ej").onclick=()=>{if(MODO==="pts")$("plots").value=EJ_PTS;else cargado("example-plots.geojson",EJ_POL)};
 
 /* Puntos: «nombre, lat, lon, área» o «lat, lon, área» (sin nombre: Plot 1, Plot 2…). */
 function puntos(){let n=0;return $("plots").value.split(/\n/).map((l,i)=>[l.trim(),i+1]).filter(x=>x[0]).map(([l,line])=>{n++;const c=l.split(/[,;\t]/).map(s=>s.trim());
