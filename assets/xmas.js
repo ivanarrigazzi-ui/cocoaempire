@@ -36,7 +36,7 @@
   var txt = document.createElement("span");
   txt.className = "xm-txt";
   txt.setAttribute("aria-hidden", "true");
-  txt.textContent = "Merry Christmas";
+  txt.textContent = /^es/i.test(document.documentElement.lang) ? "Feliz Navidad" : "Merry Christmas";
   a.appendChild(bola);
   a.appendChild(txt);
   function fit() { a.style.setProperty("--h", (img.offsetHeight || 38) + "px"); }
