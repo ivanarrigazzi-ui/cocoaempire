@@ -214,7 +214,10 @@ label{display:block;font-size:14px;font-weight:600;margin:18px 0 7px}label i{fon
   .grid{grid-template-columns:1fr}.eu .x{display:none}.pdf{flex-wrap:wrap}.pdf .btn{margin-left:0;width:100%;justify-content:center}.prog{grid-template-columns:1fr}.go{width:100%}.band{padding:44px 0 52px}
   .fmt code{font-size:12px;padding:2px 5px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></head><body>
+</style><link rel="alternate" hreflang="en" href="https://cocoaempire.com/eudr-check" />
+<link rel="alternate" hreflang="es" href="https://cocoaempire.com/es/eudr-check" />
+<link rel="alternate" hreflang="x-default" href="https://cocoaempire.com/eudr-check" />
+</head><body>
 <header id="hdr"><div class="bar">
   <a href="/" aria-label="Cocoa Empire home"><img class="logo" src="assets/logo-horizontal-green.png" alt="Cocoa Empire"></a>
   <nav class="nv"><a href="/products">Products</a><a href="/proof">Quality</a><a href="/supply">Traceability</a><a href="/contact">Contact</a><a class="tk" href="/contact">Talk to us<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></nav>
@@ -443,4 +446,4 @@ $("enviar").onclick=async()=>{
   try{await fx(b,llamar("/api/eudr-check/lead",d))}catch(e){b.disabled=false;$("eForm").textContent=e.message;$("eForm").style.display="block";return}
   pintarBandeja(d,ID,$("nT").textContent,$("nP").textContent,$("nR").textContent);$("form").hidden=true;$("pdfRow").hidden=true;$("fin").scrollIntoView({behavior:"smooth",block:"center"});
 };
-</script></body></html>
+</script><script src="/assets/lang.js" defer></script></body></html>
