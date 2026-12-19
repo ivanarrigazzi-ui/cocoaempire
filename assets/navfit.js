@@ -34,11 +34,11 @@
     /* si no cabe, primero se junta el menú (espacio entre opciones 30 y luego 24 px); solo después, tres rayas */
     var pasos = ["", "30px", "24px"], n, l = right(logoA), r = act.getBoundingClientRect().left, libre;
     for (var i = 0; i < pasos.length; i++) {
-      nav.style.gap = pasos[i];
+      pasos[i] ? nav.style.setProperty("gap", pasos[i], "important") : nav.style.removeProperty("gap");
       n = nav.getBoundingClientRect(); libre = r - l - n.width;
       if (libre >= 2 * AIRE) break;
     }
-    if (libre < 2 * AIRE) { nav.style.gap = ""; h.classList.add("nav-tight"); tight(true); return; }
+    if (libre < 2 * AIRE) { nav.style.removeProperty("gap"); h.classList.add("nav-tight"); tight(true); return; }
     var dx = Math.round(l + libre / 2 - n.left);
     if (dx) nav.style.transform = "translateX(" + dx + "px)";
     tight(false);
