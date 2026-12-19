@@ -19,8 +19,7 @@
     ".lg-m{position:absolute;top:36px;right:0;min-width:140px;background:#fff;border:1px solid #D3DAD6;border-radius:10px;padding:5px;box-shadow:0 10px 30px rgba(14,73,56,.14);z-index:9999;display:none}" +
     ".lg-w.on .lg-m{display:block}.lg-m button{display:flex;justify-content:space-between;width:100%;border:0;background:none;padding:8px 10px;border-radius:7px;font:500 13px Inter,system-ui,sans-serif;color:#1B2B25;cursor:pointer;text-align:left}" +
     ".lg-m button:hover{background:#F1F6F3}.lg-m button.cur{font-weight:700;color:#0E4938}.lg-m button.cur:after{content:'✓'}" +
-    "@media(max-width:600px){.lg-w{margin-right:6px}.lg-b{width:30px;padding:0;justify-content:center}.lg-t{display:none}}" +
-    ".lg-w.fx{position:fixed;left:16px;bottom:16px;z-index:9998;margin:0}.lg-w.fx .lg-m{top:auto;bottom:36px;left:0;right:auto}";
+        ".lg-w.fx{position:fixed;left:16px;bottom:16px;z-index:9998;margin:0}.lg-w.fx .lg-b{width:auto;padding:0 10px;height:32px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}.lg-w.fx .lg-t{display:inline}.lg-w.fx .lg-m{top:auto;bottom:36px;left:0;right:auto}";
   d.head.appendChild(css);
   var w = d.createElement("div"); w.className = "lg-w";
   w.innerHTML = '<button type="button" class="lg-b" aria-haspopup="true" aria-label="' + (es ? "Idioma" : "Language") + '">' +
@@ -30,9 +29,13 @@
   w.querySelector(".lg-b").addEventListener("click", function (e) { e.stopPropagation(); w.classList.toggle("on"); });
   w.querySelectorAll(".lg-m button").forEach(function (b) { b.addEventListener("click", function () { pick(b.getAttribute("data-l")); }); });
   d.addEventListener("click", close);
+  // En móvil (≤600 px) la cabecera no tiene sitio: la bolita va fija abajo a la izquierda.
+  var mq = window.matchMedia("(max-width:600px)");
   function mount() {
     var h = d.querySelector("#hdr .hactions");
-    if (h) h.insertBefore(w, h.firstChild); else { w.classList.add("fx"); d.body.appendChild(w); }
+    if (h && !mq.matches) { w.classList.remove("fx"); h.insertBefore(w, h.firstChild); }
+    else { w.classList.add("fx"); d.body.appendChild(w); }
   }
+  if (mq.addEventListener) mq.addEventListener("change", mount);
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", mount); else mount();
 })();
