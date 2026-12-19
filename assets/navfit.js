@@ -14,7 +14,9 @@
     "nav.main a{white-space:nowrap}" +
     "header.nav-tight nav.main{display:none!important}" +
     "header.nav-tight .mnav-b{display:flex!important}" +
-    "header.nav-tight .hactions .wx{border-radius:0!important}";
+    "header.nav-tight .hactions .wx{border-radius:0!important}" +
+    /* con el menú escondido, las tres rayas abren el panel en cualquier anchura (antes solo ≤960 px) */
+    "html.nav-tight-on .mnav{display:flex!important}";
   document.head.appendChild(css);
   var AIRE = 32; /* px mínimos de aire a cada lado del menú */
   function right(el) {
@@ -23,12 +25,20 @@
     for (var i = 0; i < extra.length; i++) r = Math.max(r, extra[i].getBoundingClientRect().right);
     return r;
   }
+  /* 19-dic: se mide el hueco TOTAL entre logo (con «Merry Christmas») y botones, y el menú se centra
+     en ese hueco; antes se medía cada lado por separado y se escondía aunque cupiera. */
   function check() {
     h.classList.remove("nav-tight");
-    if (getComputedStyle(nav).display === "none") return; /* ya escondido por su propio corte */
-    var n = nav.getBoundingClientRect();
-    if (n.left - right(logoA) < AIRE || act.getBoundingClientRect().left - n.right < AIRE) h.classList.add("nav-tight");
+    nav.style.transform = "";
+    if (getComputedStyle(nav).display === "none") { tight(false); return; } /* ya escondido por su propio corte */
+    var n = nav.getBoundingClientRect(), l = right(logoA), r = act.getBoundingClientRect().left;
+    var libre = r - l - n.width;
+    if (libre < 2 * AIRE) { h.classList.add("nav-tight"); tight(true); return; }
+    var dx = Math.round(l + libre / 2 - n.left);
+    if (dx) nav.style.transform = "translateX(" + dx + "px)";
+    tight(false);
   }
+  function tight(on) { document.documentElement.classList.toggle("nav-tight-on", on && innerWidth > 960); }
   function later() { check(); }
   addEventListener("resize", later);
   if (window.ResizeObserver) new ResizeObserver(later).observe(bar);
