@@ -31,9 +31,14 @@
     h.classList.remove("nav-tight");
     nav.style.transform = "";
     if (getComputedStyle(nav).display === "none") { tight(false); return; } /* ya escondido por su propio corte */
-    var n = nav.getBoundingClientRect(), l = right(logoA), r = act.getBoundingClientRect().left;
-    var libre = r - l - n.width;
-    if (libre < 2 * AIRE) { h.classList.add("nav-tight"); tight(true); return; }
+    /* si no cabe, primero se junta el menú (espacio entre opciones 30 y luego 24 px); solo después, tres rayas */
+    var pasos = ["", "30px", "24px"], n, l = right(logoA), r = act.getBoundingClientRect().left, libre;
+    for (var i = 0; i < pasos.length; i++) {
+      nav.style.gap = pasos[i];
+      n = nav.getBoundingClientRect(); libre = r - l - n.width;
+      if (libre >= 2 * AIRE) break;
+    }
+    if (libre < 2 * AIRE) { nav.style.gap = ""; h.classList.add("nav-tight"); tight(true); return; }
     var dx = Math.round(l + libre / 2 - n.left);
     if (dx) nav.style.transform = "translateX(" + dx + "px)";
     tight(false);
